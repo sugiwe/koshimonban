@@ -27,3 +27,12 @@ swiftc -O -o "$OUT/gridtest" \
     tests/ScheduleGridTests/main.swift
 
 "$OUT/gridtest"
+
+# 記録の送信（何を・どの形で送るか）の検証
+swiftc -O -o "$OUT/synctest" \
+    Koshimonban/Sources/Models/*.swift \
+    Koshimonban/Sources/Scheduling/ScheduleGrid.swift \
+    Koshimonban/Sources/Sync/SyncPlan.swift \
+    tests/SyncTests/main.swift
+
+"$OUT/synctest"

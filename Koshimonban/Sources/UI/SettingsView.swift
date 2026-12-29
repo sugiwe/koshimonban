@@ -19,6 +19,9 @@ struct SettingsView: View {
             RecordsTab()
                 .tabItem { Label("記録", systemImage: "chart.bar") }
 
+            SyncTab()
+                .tabItem { Label("送信", systemImage: "paperplane") }
+
             DeveloperTab()
                 .tabItem { Label("開発", systemImage: "hammer") }
         }

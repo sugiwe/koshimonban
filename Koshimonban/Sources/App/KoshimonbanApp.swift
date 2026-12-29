@@ -50,6 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MainActor.assumeIsolated {
             wireSchedulerToOverlay()
             Scheduler.shared.start()
+            RecordSync.shared.start()
         }
     }
 
@@ -81,6 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Scheduler.shared.noteBreakFinished(result: outcome.result,
                                                reason: outcome.skipReason,
                                                shownSeconds: outcome.shownSeconds)
+            RecordSync.shared.syncNow()
         }
 
         // 発動できなかった回（取りこぼし・一時停止）も記録に残す。
