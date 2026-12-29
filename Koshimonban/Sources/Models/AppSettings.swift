@@ -18,6 +18,10 @@ struct AppSettings: Codable, Equatable {
     var videos: [VideoEntry]
     /// 会議中（マイクかカメラが使われている間）は発動を見送る
     var pauseDuringMeetings: Bool
+    /// 記録の送り先。空なら何も送らない。認証に使う値はここに置かず Keychain に入れる。
+    var syncURL: String
+    /// 複数の Mac の記録を受け取る側で見分けるための名前。空なら何も送らない。
+    var syncSourceName: String
     var debugMode: Bool
     /// デバッグモード時、作業時間帯の判定を無視して常に作業中とみなす
     var debugIgnoreWorkBlocks: Bool
@@ -57,6 +61,8 @@ struct AppSettings: Codable, Equatable {
         skipUnlockSeconds: 5,
         videos: [],
         pauseDuringMeetings: true,
+        syncURL: "",
+        syncSourceName: "",
         debugMode: false,
         debugIgnoreWorkBlocks: false
     )
@@ -64,7 +70,8 @@ struct AppSettings: Codable, Equatable {
     init(version: Int, schedule: WeekSchedule, gridStartHour: Int, gridEndHour: Int,
          intervalMinutes: Int, breakSeconds: Int,
          preNotifyMinutes: Int, skipUnlockSeconds: Int, videos: [VideoEntry],
-         pauseDuringMeetings: Bool, debugMode: Bool, debugIgnoreWorkBlocks: Bool) {
+         pauseDuringMeetings: Bool, syncURL: String, syncSourceName: String,
+         debugMode: Bool, debugIgnoreWorkBlocks: Bool) {
         self.version = version
         self.schedule = schedule
         self.gridStartHour = Self.clamp(gridStartHour, to: Limits.gridHour)
@@ -75,6 +82,8 @@ struct AppSettings: Codable, Equatable {
         self.skipUnlockSeconds = Self.clamp(skipUnlockSeconds, to: Limits.skipUnlockSeconds)
         self.videos = videos
         self.pauseDuringMeetings = pauseDuringMeetings
+        self.syncURL = syncURL
+        self.syncSourceName = syncSourceName
         self.debugMode = debugMode
         self.debugIgnoreWorkBlocks = debugIgnoreWorkBlocks
     }
@@ -95,6 +104,8 @@ struct AppSettings: Codable, Equatable {
             skipUnlockSeconds: try c.decodeIfPresent(Int.self,          forKey: .skipUnlockSeconds) ?? d.skipUnlockSeconds,
             videos:            try c.decodeIfPresent([VideoEntry].self, forKey: .videos)            ?? d.videos,
             pauseDuringMeetings: try c.decodeIfPresent(Bool.self,     forKey: .pauseDuringMeetings) ?? d.pauseDuringMeetings,
+            syncURL:           try c.decodeIfPresent(String.self,       forKey: .syncURL)           ?? d.syncURL,
+            syncSourceName:    try c.decodeIfPresent(String.self,       forKey: .syncSourceName)    ?? d.syncSourceName,
             debugMode:         try c.decodeIfPresent(Bool.self,         forKey: .debugMode)         ?? d.debugMode,
             debugIgnoreWorkBlocks: try c.decodeIfPresent(Bool.self,     forKey: .debugIgnoreWorkBlocks) ?? d.debugIgnoreWorkBlocks
         )

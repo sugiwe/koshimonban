@@ -6,6 +6,9 @@ import Foundation
 struct BreakRecord: Codable, Hashable, Identifiable {
     let id = UUID()
 
+    /// 開発用のダミーデータに付ける動画名。外へ送る記録から除くのに使う。
+    static let dummyVideoTitle = "ダミー"
+
     /// 発動予定時刻
     var scheduledAt: TimeOfDay
     /// 実際の発動時刻。発動しなかった場合（missed / paused）は予定時刻と同じにする。

@@ -116,7 +116,7 @@ final class LogStore: ObservableObject {
                     scheduledAt: time, firedAt: time, result: result,
                     skipReason: result == .skipped ? SkipReason.allCases.randomElement() : nil,
                     shownSeconds: result == .skipped ? Int.random(in: 5...20) : Int.random(in: 120...180),
-                    videoTitle: "ダミー"
+                    videoTitle: BreakRecord.dummyVideoTitle
                 ))
             }
             cache[day] = records

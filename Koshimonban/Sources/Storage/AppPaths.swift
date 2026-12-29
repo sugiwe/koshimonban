@@ -5,6 +5,7 @@ import Foundation
 /// ~/Library/Application Support/Koshimonban/
 ///   settings.json
 ///   logs/YYYY-MM.json
+///   sync-state.json（記録の送信を使う場合だけ）
 enum AppPaths {
     static let directoryName = "Koshimonban"
 
@@ -15,6 +16,11 @@ enum AppPaths {
 
     static var settingsFile: URL {
         supportDirectory.appendingPathComponent("settings.json")
+    }
+
+    /// どの日の記録を送ったか。消しても、次に直近の分を送り直すだけで済む。
+    static var syncStateFile: URL {
+        supportDirectory.appendingPathComponent("sync-state.json")
     }
 
     static var logsDirectory: URL {
